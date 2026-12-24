@@ -1,0 +1,22 @@
+import sqlite3
+from contextlib import closing
+
+from fastapi import FastAPI, HTTPException
+
+from database import get_note, search_notes
+
+app = FastAPI(title="Ask My Notes")
+
+@app.get("/search")
+def search(word: str):
+    with closing(sqlite3.connect("notes.db")) as conn:
+        results = search_notes(conn, word)
+    return {"word": word, "results": results}
+
+@app.get("/notes/{name}")
+def read_note(name: str):
+    with closing(sqlite3.connect("notes.db")) as conn:
+        content = get_note(conn, name)
+    if content is None:
+        raise HTTPException(status_code=404, detail="Note not found")
+    return {"name": name, "content": content}
