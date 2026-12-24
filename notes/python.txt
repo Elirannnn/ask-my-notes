@@ -1,0 +1,2 @@
+Python uses indentation instead of curly braces.
+A dict stores keys and values, like a HashMap in Java.

@@ -1,0 +1,2 @@
+A commit saves a snapshot of the project.
+A branch lets me build a feature without breaking main.
