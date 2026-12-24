@@ -1,0 +1,1 @@
+print("Ask My Notes is starting!")
